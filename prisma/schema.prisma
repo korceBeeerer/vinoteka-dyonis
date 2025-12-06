@@ -1,0 +1,34 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Pro budoucnost - e-shop objednávky
+  orders    Order[]
+}
+
+model Order {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  items     String   // JSON string s položkami objednávky
+  total     Float
+  status    String   @default("pending") // pending, confirmed, shipped, delivered, cancelled
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

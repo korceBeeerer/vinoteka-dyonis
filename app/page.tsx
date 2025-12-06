@@ -1,65 +1,127 @@
+import Link from "next/link";
 import Image from "next/image";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <div className="min-h-screen">
+      {/* Hero sekce s pozadím */}
+      <section className="relative h-[600px] bg-gradient-to-r from-red-900 to-red-800 text-white">
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=1600&q=80"
+          alt="Wine cellar"
+          fill
+          className="object-cover opacity-40"
           priority
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+        <div className="relative z-10 max-w-7xl mx-auto px-4 py-24 sm:px-6 lg:px-8 h-full flex items-center">
+          <div className="text-center w-full">
+            <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold mb-6 drop-shadow-lg">
+              Vinotéka DIONYS
+            </h1>
+            <p className="text-xl sm:text-2xl md:text-3xl mb-8 text-red-100 drop-shadow">
+              Kvalitní vína z Moravy, Černé Hory a Toskánska
+            </p>
+            <p className="text-lg sm:text-xl mb-8 text-red-50">
+              V srdci Českého Krumlova
+            </p>
+            <Link
+              href="/kontakt"
+              className="inline-block bg-white text-red-900 px-10 py-4 rounded-lg font-semibold text-lg hover:bg-red-50 transition-colors shadow-lg hover:shadow-xl"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              Navštivte nás
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-4xl font-bold text-center mb-4 text-gray-900">
+            Co nabízíme
+          </h2>
+          <p className="text-center text-gray-600 mb-12 text-lg">
+            Objevte svět kvalitních vín z nejlepších vinařských oblastí
           </p>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="group text-center p-8 bg-gradient-to-br from-red-50 to-orange-50 rounded-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+              <div className="relative w-20 h-20 mx-auto mb-6">
+                <Image
+                  src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&q=80"
+                  alt="Moravian wine"
+                  fill
+                  className="object-cover rounded-full"
+                />
+              </div>
+              <h3 className="text-2xl font-semibold mb-3 text-gray-900">Moravská vína</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Pečlivě vybraná vína od předních moravských vinařů s bohatou tradicí.
+              </p>
+            </div>
+            <div className="group text-center p-8 bg-gradient-to-br from-red-50 to-orange-50 rounded-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+              <div className="relative w-20 h-20 mx-auto mb-6">
+                <Image
+                  src="https://images.unsplash.com/photo-1547595628-c61a29f496f0?w=400&q=80"
+                  alt="International wine"
+                  fill
+                  className="object-cover rounded-full"
+                />
+              </div>
+              <h3 className="text-2xl font-semibold mb-3 text-gray-900">Zahraniční vína</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Výběrová vína z Černé Hory a Toskánska pro náročné milovníky vína.
+              </p>
+            </div>
+            <div className="group text-center p-8 bg-gradient-to-br from-red-50 to-orange-50 rounded-xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2">
+              <div className="relative w-20 h-20 mx-auto mb-6">
+                <Image
+                  src="https://images.unsplash.com/photo-1558346490-a72e53ae2d4f?w=400&q=80"
+                  alt="Wine tasting"
+                  fill
+                  className="object-cover rounded-full"
+                />
+              </div>
+              <h3 className="text-2xl font-semibold mb-3 text-gray-900">Degustace</h3>
+              <p className="text-gray-600 leading-relaxed">
+                Setkání s vinaři a degustace na míru dle vašich přání.
+              </p>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Speciální nabídka sekce */}
+      <section className="py-20 bg-gradient-to-r from-red-900 to-red-800 text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <Image
+            src="https://images.unsplash.com/photo-1474722883778-792e7990302f?w=1600&q=80"
+            alt="Wine background"
+            fill
+            className="object-cover"
+          />
         </div>
-      </main>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              Navštivte nás v Českém Krumlově
+            </h2>
+            <p className="text-xl md:text-2xl mb-4 text-red-100">
+              Najdete nás v oblasti Tavírna, u školy sv. Anežky
+            </p>
+            <div className="bg-white text-red-900 inline-block px-8 py-4 rounded-lg my-6">
+              <p className="text-2xl font-bold">🎁 Speciální nabídka</p>
+              <p className="text-lg">10% sleva při nákupu nad 300 Kč</p>
+            </div>
+            <div className="mt-8">
+              <Link
+                href="/kontakt"
+                className="inline-block bg-white text-red-900 px-10 py-4 rounded-lg font-semibold text-lg hover:bg-red-50 transition-colors shadow-lg"
+              >
+                Kontaktujte nás
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
