@@ -5,6 +5,14 @@ import { prisma } from '@/lib/prisma';
 const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
 
 export async function GET(request: NextRequest) {
+  // Zkontrolovat, zda je databáze dostupná
+  if (!prisma || !process.env.DATABASE_URL) {
+    return NextResponse.json(
+      { error: 'Databáze není nakonfigurována' },
+      { status: 503 }
+    );
+  }
+
   try {
     // Získat token z Authorization headeru
     const authHeader = request.headers.get('authorization');

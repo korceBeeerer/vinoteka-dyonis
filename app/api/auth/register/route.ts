@@ -6,6 +6,14 @@ import { prisma } from '@/lib/prisma';
 const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
 
 export async function POST(request: NextRequest) {
+  // Zkontrolovat, zda je databáze dostupná
+  if (!prisma || !process.env.DATABASE_URL) {
+    return NextResponse.json(
+      { error: 'Databáze není nakonfigurována. Kontaktujte prosím správce.' },
+      { status: 503 }
+    );
+  }
+
   try {
     const { name, email, password } = await request.json();
 
