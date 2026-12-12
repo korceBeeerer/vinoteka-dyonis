@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## O projektu
 
-Prezentační web **Vinotéky DIONYS** (Český Krumlov). Next.js 16 (App Router) + React 19 + Tailwind CSS 4 + TypeScript, sestavený jako **čistě statický web** (`output: "export"`) a nasazovaný na **GitHub Pages** (plán: doména www.znojemnskymostik.cz, postup v `DEPLOYMENT.md`). Obsah, UI texty i komentáře jsou **česky**.
+Prezentační web **Vinotéky DIONYS** (Český Krumlov). Next.js 16 (App Router) + React 19 + Tailwind CSS 4 + TypeScript, sestavený jako **čistě statický web** (`output: "export"`) a nasazovaný na **GitHub Pages** (plán: doména www.znojemskymostik.cz, postup v `DEPLOYMENT.md`). Obsah, UI texty i komentáře jsou **česky**.
 
 Přihlašování (JWT + Prisma/SQLite) bylo odstraněno, aby web nepotřeboval server – je v historii gitu před commitem, který zavedl statický export. Jakákoli funkce vyžadující server (API routes, server actions, middleware, `next/image` optimalizace, dynamické routy bez `generateStaticParams`) **v tomto režimu nefunguje** a build selže; pro ni by bylo nutné změnit hosting.
 

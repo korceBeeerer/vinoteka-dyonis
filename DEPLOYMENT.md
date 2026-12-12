@@ -26,8 +26,8 @@ Průběh je vidět na GitHubu v záložce **Actions**.
 ## 3. Připojení domény
 
 1. **Ověřit doménu** (ochrana proti zneužití): profil na GitHubu → **Settings → Pages → Add a domain**,
-   zadat `znojemnskymostik.cz` a u registrátora přidat TXT záznam, který GitHub ukáže
-2. V repozitáři **Settings → Pages → Custom domain**: `www.znojemnskymostik.cz` → Save
+   zadat `znojemskymostik.cz` a u registrátora přidat TXT záznam, který GitHub ukáže
+2. V repozitáři **Settings → Pages → Custom domain**: `www.znojemskymostik.cz` → Save
 3. U registrátora v DNS nastavit:
 
    | Typ   | Název | Hodnota                  |
@@ -38,7 +38,7 @@ Průběh je vidět na GitHubu v záložce **Actions**.
    | A     | @     | 185.199.110.153          |
    | A     | @     | 185.199.111.153          |
 
-   (A záznamy zajistí přesměrování `znojemnskymostik.cz` → `www.znojemnskymostik.cz`.)
+   (A záznamy zajistí přesměrování `znojemskymostik.cz` → `www.znojemskymostik.cz`.)
 4. Počkat na propagaci DNS (až 24 h), pak v **Settings → Pages** zaškrtnout **Enforce HTTPS**
 5. Workflow spustit znovu (Actions → Run workflow), aby se web sestavil bez cesty `/vinoteka-dyonis`
 
